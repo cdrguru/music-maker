@@ -1,0 +1,36 @@
+{
+  "port": 4747,
+  "llm": {
+    "baseUrl": "http://127.0.0.1:1234/v1",
+    "model": "qwen/qwen4-35b-a3b",
+    "label": "Qwen4 on this Mac",
+    "apiKeyEnv": null,
+    "allowCloud": false,
+    "extraBody": {
+      "reasoning_effort": "none"
+    }
+  },
+  "speech": {
+    "stt": "medium.en",
+    "ttsVoice": "wyatt",
+    "rapVoice": "wyatt",
+    "hookVoice": "savannah",
+    "djVoice": "thaddeus"
+  },
+  "partners": {
+    "claude": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    "gemini": {
+      "model": "gemini-4-neon-low"
+    },
+    "grok": {
+      "model": "grok-4.7-build-fast"
+    }
+  }
+}

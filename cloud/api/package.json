@@ -1,0 +1,1 @@
+{ "name": "kai-connect", "version": "1.0.0", "private": true, "type": "module", "main": "src/connect.js", "dependencies": { "@azure/functions": "^4.5.0" } }

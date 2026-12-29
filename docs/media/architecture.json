@@ -1,0 +1,237 @@
+{
+ "title": "How a request becomes sound",
+ "theme": "neutral",
+ "nodes": [
+  {
+   "id": "ask",
+   "kind": "users",
+   "label": "You ask\n(button, typing, voice)",
+   "x": 60,
+   "y": 90,
+   "w": 50,
+   "h": 80
+  },
+  {
+   "id": "ai",
+   "kind": "model",
+   "label": "AI bandmate\n(local by default)",
+   "x": 280,
+   "y": 90,
+   "w": 180,
+   "h": 80
+  },
+  {
+   "id": "tools",
+   "kind": "service",
+   "label": "Bounded tools",
+   "x": 580,
+   "y": 90,
+   "w": 160,
+   "h": 80
+  },
+  {
+   "id": "valid",
+   "kind": "decision",
+   "label": "Every edit valid,\nand still wanted?",
+   "x": 840,
+   "y": 70,
+   "w": 200,
+   "h": 120
+  },
+  {
+   "id": "no",
+   "kind": "dead_letter",
+   "label": "Nothing changes,\nand it says why",
+   "x": 1130,
+   "y": 90,
+   "w": 170,
+   "h": 80
+  },
+  {
+   "id": "song",
+   "kind": "storage",
+   "label": "The song",
+   "x": 865,
+   "y": 290,
+   "w": 150,
+   "h": 90
+  },
+  {
+   "id": "sched",
+   "kind": "process",
+   "label": "Scheduler\n(120 ms ahead)",
+   "x": 580,
+   "y": 295,
+   "w": 160,
+   "h": 80
+  },
+  {
+   "id": "inst",
+   "kind": "service",
+   "label": "WebAssembly\ninstruments",
+   "x": 280,
+   "y": 295,
+   "w": 180,
+   "h": 80
+  },
+  {
+   "id": "play",
+   "kind": "users",
+   "label": "You play\n(keys, MIDI)",
+   "x": 60,
+   "y": 295,
+   "w": 50,
+   "h": 80
+  },
+  {
+   "id": "out",
+   "kind": "process",
+   "label": "Speakers",
+   "x": 295,
+   "y": 450,
+   "w": 150,
+   "h": 60
+  }
+ ],
+ "edges": [
+  {
+   "from": "ask",
+   "to": "ai",
+   "label": "a request",
+   "exit": [
+    1,
+    0.5
+   ],
+   "entry": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "from": "ai",
+   "to": "tools",
+   "label": "tool calls",
+   "exit": [
+    1,
+    0.5
+   ],
+   "entry": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "from": "ask",
+   "to": "tools",
+   "label": "buttons and quick cues, no AI",
+   "exit": [
+    0.5,
+    0
+   ],
+   "entry": [
+    0.5,
+    0
+   ],
+   "points": [
+    [
+     85,
+     40
+    ],
+    [
+     660,
+     40
+    ]
+   ]
+  },
+  {
+   "from": "tools",
+   "to": "valid",
+   "label": "a draft",
+   "exit": [
+    1,
+    0.5
+   ],
+   "entry": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "from": "valid",
+   "to": "no",
+   "label": "no",
+   "exit": [
+    1,
+    0.5
+   ],
+   "entry": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "from": "valid",
+   "to": "song",
+   "label": "yes: all of it, as one undo step",
+   "exit": [
+    0.5,
+    1
+   ],
+   "entry": [
+    0.5,
+    0
+   ]
+  },
+  {
+   "from": "song",
+   "to": "sched",
+   "label": "next bar line",
+   "exit": [
+    0,
+    0.5
+   ],
+   "entry": [
+    1,
+    0.5
+   ]
+  },
+  {
+   "from": "sched",
+   "to": "inst",
+   "label": "timed notes",
+   "exit": [
+    0,
+    0.5
+   ],
+   "entry": [
+    1,
+    0.5
+   ]
+  },
+  {
+   "from": "play",
+   "to": "inst",
+   "label": "live notes, no waiting",
+   "exit": [
+    1,
+    0.5
+   ],
+   "entry": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "from": "inst",
+   "to": "out",
+   "exit": [
+    0.5,
+    1
+   ],
+   "entry": [
+    0.5,
+    0
+   ]
+  }
+ ]
+}

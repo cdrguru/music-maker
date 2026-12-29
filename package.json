@@ -1,0 +1,23 @@
+{
+  "name": "musicmaker",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A local music studio with an AI bandmate, built on Ambient Town's instruments.",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node tests/browser/run.mjs",
+    "eval": "node eval/bandmate.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "prettier": "3.10.3"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": false,
+    "printWidth": 105
+  }
+}

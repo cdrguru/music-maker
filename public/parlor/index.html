@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0913">
+<title>Calliope</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23171312'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f2a35e'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f3ece2' stroke-width='1.6' stroke-dasharray='1.6 3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-drums" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="3.2"/><path d="M4 9v7c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V9M4.5 3l5 4.2M19.5 3l-5 4.2"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 5v14M15 5v14M7.6 5v7.5h2.8V5M13.6 5v7.5h2.8V5"/></symbol>
+  <symbol id="i-strings" viewBox="0 0 24 24"><path d="M12 2.5v6M9.5 4h5M12 8.5c-3 0-4 1.6-3.4 3.4.4 1.1-1.8 1.7-1.8 4.2 0 3 2.3 4.9 5.2 4.9s5.2-1.9 5.2-4.9c0-2.5-2.2-3.1-1.8-4.2.6-1.8-.4-3.4-3.4-3.4zM10.5 11v6M13.5 11v6M12 21v1.5"/></symbol>
+  <symbol id="i-bass" viewBox="0 0 24 24"><path d="M20.5 3.500l-8 8M18.5 2.500l3 3M12.5 11.500c-1.8-1.3-3.6-.6-4.2.8-.4 1-1.3 1.3-2.5 1.7-2.5.8-3.2 3.2-1.7 5.4 1.9 2.3 5 2.3 6.4 0 .8-1.3.6-2.3 1.7-3 1.5-.9 1.9-3.3.3-4.900zM7.2 16.800h.1"/></symbol>
+  <symbol id="i-voices" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v3.500M8.5 21.500h7"/></symbol>
+  <symbol id="i-kai" viewBox="0 0 24 24"><path d="M12 12c0-1.200 1.900-1.200 1.900.500 0 2.200-3.900 2.400-4.300-.500C9.200 8.600 15 7.300 16.500 11c1.700 4.400-4 8-8 5.800C3.600 14 4.800 6.200 10.500 4.500c5.500-1.600 10.300 3 9.700 8.300"/></symbol>
+  <symbol id="i-flute" viewBox="0 0 24 24"><path d="M3.500 17.200L17.800 3.600l2.600 2.700L6.200 20z"/><path d="M8.300 15.600h.1M10.900 13.100h.1M13.500 10.600h.1M17 7.300h.1"/></symbol>
+  <symbol id="i-horns" viewBox="0 0 24 24"><path d="M2.500 9.500h10.500c3.200 0 5.500-1.500 8-4.500v12.500c-2.500-3-4.800-4.500-8-4.500H6.500"/><path d="M6.500 13a2.700 2.700 0 0 0 0 5.400h5.500a2.700 2.700 0 0 0 0-5.400M7.500 9.500V6M10 9.500V6M12.500 9.500V6"/></symbol>
+  <symbol id="i-bells" viewBox="0 0 24 24"><path d="M4 6.500c4.500-3 11.500-3 16 0"/><circle cx="6.500" cy="10" r="2.700"/><circle cx="17.500" cy="10" r="2.700"/><circle cx="12" cy="14.500" r="3.200"/><path d="M12 14.500v3M6.500 10v2.500M17.500 10v2.500"/></symbol>
+  <symbol id="i-guitar" viewBox="0 0 24 24"><path d="M14 10l6.500-6.500M19 2.500l2.500 2.500M12.500 8.500c-1.800-1.500-4-1-4.800.8-.6 1.300-1.500 1.500-2.800 2-2.700 1-3.100 4.600-.8 6.900l1.700 1.700c2.300 2.300 5.900 1.900 6.900-.8.5-1.300.7-2.200 2-2.800 1.800-.8 2.300-3 .8-4.800z"/><circle cx="10.500" cy="13.500" r="1.700"/></symbol><symbol id="i-everyone" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5.500" cy="10" r="2.200"/><circle cx="18.500" cy="10" r="2.200"/><path d="M6.800 19.500c.4-3.600 2.300-5.500 5.200-5.500s4.800 1.900 5.200 5.500M2 18c.2-2.400 1.300-3.900 3.200-4.200M22 18c-.2-2.400-1.300-3.900-3.200-4.200"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><path d="M17 4.500v3M15.500 6h3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.500l1.600 6 5.900 1.500-5.900 1.600L12 21.500l-1.600-9.900L4.500 10l5.900-1.500z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></symbol>
+  <symbol id="i-angel" viewBox="0 0 24 24"><circle cx="12" cy="8" r="2.500"/><ellipse cx="12" cy="3.700" rx="3" ry="1"/><path d="M12 11l-4.500 10h9zM9.800 13.500C6 14 3.500 11.500 3 8c3.500 0 6 1.500 7.500 4M14.200 13.500C18 14 20.500 11.500 21 8c-3.500 0-6 1.500-7.500 4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5.500 17c1.500-1.500 1.500-3.500 1.500-6a5 5 0 0 1 10 0c0 2.500 0 4.500 1.500 6zM10 19.500a2 2 0 0 0 4 0M12 6V3.500"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2.500l4.500 6h-2.300l4 5.500h-2.700l3.500 5H5l3.500-5H5.800l4-5.500H7.500zM12 19v3"/></symbol>
+  <symbol id="i-crib" viewBox="0 0 24 24"><path d="M3.500 11.500h17l-2 6h-13zM6 17.500L4 21.500M18 17.500l2 4M5 11.500c1.500-3 4-2.500 5-.5 1.500-3.500 7-3.500 8.500.5"/><path d="M12 2.500v3M10.500 4h3"/></symbol>
+  <symbol id="i-holly" viewBox="0 0 24 24"><path d="M11 13C8 14.500 5.500 13.500 3 11c1.500-.5 1.500-2 1.500-3.500 2 .5 3-.5 4-2 1.500 2.500 3 4.500 2.500 7.500zM13 13c3 1.500 5.500.5 8-2-1.500-.5-1.500-2-1.500-3.500-2 .5-3-.5-4-2-1.500 2.500-3 4.500-2.500 7.500z"/><circle cx="12" cy="16" r="1.800"/><circle cx="8.700" cy="18.300" r="1.800"/><circle cx="15.300" cy="18.300" r="1.800"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20C5 15 3.500 11.500 3.500 8.800A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 8.500 1.300C20.500 11.500 19 15 12 20z"/></symbol>
+  <symbol id="i-lights" viewBox="0 0 24 24"><path d="M4 9h16v10H4zM8 13h8M8 16h5"/><path d="M5 5.500v.01M9.700 5.500v.01M14.300 5.500v.01M19 5.500v.01" stroke-width="2.6"/></symbol><symbol id="i-dream" viewBox="0 0 24 24"><path d="M15.500 14.500A7 7 0 0 1 8.500 4.500a7.500 7.500 0 1 0 7 10z"/><path d="M14 4h4l-4 5h4M19 11h2.500l-2.500 3h2.500"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 4h6l2 7H7zM10 4l2-2 2 2M12 11v10M8.500 21h7M4 6l1.500.7M4 11l1.500-.7M20 6l-1.500.7M20 11l-1.500-.7"/></symbol><symbol id="i-rings" viewBox="0 0 24 24"><circle cx="9" cy="13.500" r="5.500"/><circle cx="15" cy="13.500" r="5.500"/><path d="M12 3.500v2M7.500 4.500l.8 1.600M16.500 4.500l-.8 1.600"/></symbol><symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6.200 5.800c3 3.500 3 8.900 0 12.400M17.800 5.800c-3 3.500-3 8.900 0 12.400"/></symbol><symbol id="i-rose" viewBox="0 0 24 24"><path d="M12 13c-3.500 0-5.500-2-5.500-5V4.500L9.300 6 12 3l2.700 3 2.800-1.500V8c0 3-2 5-5.500 5zM12 13v8.500M12 18.500c-3 0-4.500-1-5-3 3-.3 4.500.8 5 3zM12 20c.3-2.300 1.800-3.300 4.800-3-.3 2-1.800 3-4.800 3z"/></symbol><symbol id="i-hills" viewBox="0 0 24 24"><path d="M2.500 18.500C5 12 7 9.500 9 9.500s3.500 3 5.500 9M12.200 13c1.300-2.300 2.600-3.500 3.800-3.500 2 0 3.700 3 5.500 9M2.500 18.500h19"/><circle cx="17.500" cy="5" r="1.800"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v7a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 5.500c-1-1 .8-1.600 0-3M12.500 5.500c-1-1 .8-1.600 0-3"/></symbol><symbol id="i-cake" viewBox="0 0 24 24"><path d="M4.500 20.500v-7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7M2.500 20.500h19M4.500 15.500c2.500 2 5 2 7.500 0 2.500 2 5 2 7.500 0M12 11.500V7.500M12 5.200c-1.500-1.200-.8-2 0-3 .8 1 1.500 1.800 0 3z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a4 4 0 0 1-.4-8 5.500 5.500 0 0 1 10.600 1.200A3.500 3.500 0 0 1 17 19zM16 3v2M21 8h-2M19.800 4.200l-1.400 1.400"/></symbol><symbol id="i-twinkle" viewBox="0 0 24 24"><path d="M12 3l2.600 5.800 6.200.6-4.700 4.200 1.400 6.200L12 16.500l-5.500 3.300 1.400-6.200L3.200 9.400l6.200-.6z"/></symbol>
+  <symbol id="i-you" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20.500c.6-4 3.5-6 7.2-6s6.6 2 7.2 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M6 10h.1M9.5 10h.1M13 10h.1M16.5 10h.1M7.5 14.500h9"/></symbol>
+</svg>
+<div id="app">
+  <header class="top">
+    <span class="brand">Calliope</span><h1 id="pack-name">Pianos</h1>
+    <button id="sing-btn">Sing</button>
+    <div class="seg" id="view" role="group" aria-label="View"><button data-v="instruments">Instruments</button><button data-v="music">Music</button></div>
+    <div class="seg" id="input" role="group" aria-label="What you play with"><button data-v="computer">Computer keys</button><button data-v="midi">MIDI keyboard</button></div>
+    <span class="grow"></span>
+    <div class="menu"><button class="quiet" id="lessons-btn" aria-expanded="false" aria-controls="lessons">Lessons <svg><use href="#i-chev"/></svg></button><div class="drop" id="lessons" hidden></div></div>
+    <button id="tape" aria-pressed="false" title="Record what you hear to a file" aria-label="Record what you hear to a file"><i></i><b id="tape-time" hidden></b></button>
+  </header>
+
+  <nav id="tabs" aria-label="Studio"><button data-v="play">Play</button><button data-v="loops">Loops</button><button data-v="sounds">Sounds</button><button data-v="kai">Kai</button></nav>
+  <button id="latest" aria-label="What Kai last said. Opens the chat."></button>
+
+  <aside class="left">
+    <section><div class="row"><h2>Pack</h2><span class="dim" id="pack-count"></span></div><div id="packs"></div></section>
+    <section class="card"><div class="row"><h2>Playing</h2><div class="seg small" id="scope-mode" role="group" aria-label="Picture"><button data-v="flat">Flat</button><button data-v="deep">Deep</button></div></div>
+      <h3 id="ins-name"></h3><p class="dim" id="ins-from"></p><canvas id="scope" aria-hidden="true"></canvas><p id="ins-about"></p></section>
+    <section class="fill"><h2>Instruments</h2><div id="ins-list"></div></section>
+    <button class="quiet dim" id="about-btn">About Calliope</button>
+  </aside>
+
+  <main id="music">
+    <div class="tiles" id="tiles"></div>
+    <div class="line"><canvas id="timeline" aria-label="The song, scrolling"></canvas></div>
+    <button class="grip" id="tall" aria-expanded="false" aria-label="Taller timeline"><svg><use href="#i-chev"/></svg></button>
+    <section class="stage" id="stage">
+      <div class="row loopsbar"><h2>Loops</h2><button id="save">Save</button><button id="open">Open</button><span class="grow"></span><button id="empty">New empty loop</button></div>
+      <div id="words"></div>
+    </section>
+    <section class="mods"><h2>Modulators</h2><div id="mods"></div><button id="mod-sliders" aria-expanded="false">Sliders</button><div class="drop up" id="mod-panel" hidden></div></section>
+    <div class="panels">
+    <section class="panel" id="sound-panel"></section>
+    <section class="panel" id="loop-maker">
+      <div class="row"><h2>Loop maker</h2><p id="space-hint"></p><span class="grow"></span><label class="slide" id="tight"></label></div>
+      <div class="opts">
+        <label><span>Kind of loop</span><div class="seg" id="kind" role="group" aria-label="Kind of loop"><button data-v="grows" title="Each recording is a new layer, and the loop gets longer to fit it">Grows</button><button data-v="round" title="The length stays the same, and every pass adds what you play">Goes round</button></div></label>
+        <label><span>Lengths</span><div class="seg" id="lengths" role="group" aria-label="Lengths"><button data-v="fours" title="4, 8, 12 or 16 bars">In fours</button><button data-v="any" title="Any whole number of bars">Any</button></div></label>
+        <label><span>Quantize</span><div class="seg" id="quantize" role="group" aria-label="Quantize"><button data-v="on">On</button><button data-v="off">Off</button></div></label>
+      </div>
+      <div class="maker"><button id="rec"><b>Record a loop</b><small>Space</small></button><div id="layers"></div></div>
+    </section>
+    </div>
+    <section class="keys" id="keys">
+      <div class="row"><button class="quiet" id="keys-btn" aria-expanded="true"><svg><use href="#i-chev"/></svg> Keyboard</button>
+        <button id="oct-down" aria-label="Octave down">&minus;</button><span id="octave">Octave: as played</span><button id="oct-up" aria-label="Octave up">+</button><span class="dim" id="device"></span><span class="grow"></span>
+        <div class="menu"><button class="quiet box" id="hand-btn" aria-expanded="false"><span>Keyboard controls</span> <b id="hand-now"></b></button><div class="drop up" id="hand" hidden></div></div>
+        <div class="menu"><button class="quiet box" id="feel-btn" aria-expanded="false"><span>Playing controls</span> <b id="feel-now"></b></button><div class="drop up" id="feel" hidden></div></div></div>
+      <canvas id="keyboard" aria-label="Piano keys"></canvas>
+    </section>
+    <canvas id="orb" aria-hidden="true"></canvas>
+  </main>
+  <main id="instruments" hidden></main>
+
+  <footer class="transport">
+    <h2 id="mode">Loop</h2>
+    <button id="play"><b>Play</b><small>Enter</small></button>
+    <div class="count"><div><b id="bar">1.1</b><span id="beats" aria-hidden="true"></span></div><small>Bar . Beat of <span id="bpb">4</span></small></div>
+    <label class="slide" id="tempo"></label><button id="tap">Tap</button>
+    <label><span>Click</span><div class="seg" id="click" role="group" aria-label="Click"><button data-v="always">Always</button><button data-v="recording">While recording</button><button data-v="off">Off</button></div></label>
+    <label class="slide" id="click-loud"></label>
+    <label><span>Count in</span><div class="seg" id="count" role="group" aria-label="Count in"><button data-v="0">None</button><button data-v="1">1 bar</button><button data-v="2">2 bars</button></div></label>
+    <button id="song" aria-pressed="false">Whole song</button>
+  </footer>
+
+  <aside class="chat" aria-label="Chat with Kai">
+    <div class="tab"><h2>Chat</h2><div id="t-levels" hidden><label><span>Music</span><input id="t-music" type="range" min="0" max="100" aria-label="Music volume"></label><label hidden><span>Kai</span><input id="t-voice" type="range" min="0" max="100" aria-label="Kai's volume"></label></div></div>
+    <div id="log" aria-live="polite"></div>
+    <form id="ask"><input id="say" autocomplete="off" aria-label="Message to Kai" placeholder="Type to Kai"><button>Send</button></form>
+    <div class="talk"><button id="jam" aria-pressed="false" title="Kai listens and joins in"><svg><use href="#i-kai"/></svg><span>Jam with Kai</span></button><span class="grow" id="heard"></span><button id="type" aria-pressed="true" aria-label="Type to Kai"><svg><use href="#i-type"/></svg></button><button id="mic" aria-pressed="false" aria-label="Talk to Kai"><svg><use href="#i-voices"/></svg></button></div>
+  </aside>
+</div>
+<main id="sing" hidden>
+  <canvas id="s-look" aria-hidden="true" hidden></canvas>
+  <header><button id="s-back" hidden>&lsaquo; Songs</button><h1 id="s-title">Calliope</h1><button id="s-who">Who is Calliope?</button><button id="s-how" hidden>Show me how</button><button id="s-keep" aria-pressed="false" hidden>Keep it</button><button id="s-video" aria-pressed="false" hidden>Video</button><button id="s-studio">Studio</button><button id="s-next" hidden>Next song</button><button id="s-rec" aria-pressed="false" hidden>Record</button><button id="s-print" hidden>Print</button><button id="s-sheet" hidden>Sheet music</button><button id="s-big" hidden>Big words</button><button id="s-change" hidden>Change it</button></header>
+  <div class="s-kai"><button id="s-kai"><canvas id="s-orb" aria-hidden="true"></canvas><span id="s-tap">Tap to talk to Kai</span></button><p id="s-say" aria-live="polite"></p><div id="s-doors"><button id="s-back-to"><svg><use href="#i-star"/></svg><span>Take me back</span></button><button id="s-gift"><svg><use href="#i-heart"/></svg><span>Make a gift</span></button></div></div>
+  <div id="s-offers" role="group" aria-label="Things to try" hidden></div>
+  <form id="s-ask" hidden><input id="s-type" autocomplete="off" aria-label="Message to Kai" placeholder="Type to Kai"><button>Send</button></form>
+  <section id="s-home" class="paper"><div class="program"><h2>Tonight's program</h2><button id="s-all" aria-label="Play every song on the program, one after another">Play all</button></div><div id="s-list"></div></section>
+  <section id="s-meet" class="paper" hidden>
+    <h2>Calliope</h2><p class="say-it">Say kuh-LIE-uh-pee.</p>
+    <p>In the old Greek stories, nine sisters called the Muses gave people their songs and poems. Calliope was the first among them, and her name means beautiful voice.</p>
+    <p>Her son was Orpheus, who sang so well that even the trees leaned in to listen.</p>
+    <p>Tonight she is here to sing with you. You can call her Kai.</p>
+    <div><button id="s-story" hidden>Hear her story</button><button id="s-pick">Pick a song</button><button id="m-back-to">Take me back to a memory</button></div>
+  </section>
+  <section id="s-question" hidden>
+    <h2>What's a song that takes you back to a time you loved?</h2>
+    <form id="a-form"><input id="a-text" autocomplete="off" enterkeyhint="go" aria-label="A song, an artist, a place or a time" placeholder="A song or a place"><button>Take me there</button></form>
+    <div class="a-ways"><button id="a-say">Say it</button><button id="a-hum">Hum it</button><button id="a-kept" hidden>My memories</button></div>
+    <p>Or step into one of these</p>
+    <div id="a-more"></div>
+  </section>
+  <section id="s-song" hidden>
+    <div id="s-words"></div>
+    <div id="s-page" class="page" hidden></div>
+    <div class="s-move"><button id="s-play">Play</button><button id="s-slower">Slower</button><button id="s-faster">Faster</button><button id="s-lower">Lower</button><button id="s-higher">Higher</button></div>
+    <div class="s-verse"><button id="s-note">My note</button><button id="s-dear" hidden>Add a name</button><div id="s-verses" role="group" aria-label="Go to a verse"></div></div>
+    <div class="s-verse" hidden><button id="s-chords">Name the chords</button></div>
+    <p id="s-key"></p>
+    <div id="s-panel" hidden>
+      <div class="c-row"><h3>Mood</h3><div id="c-moods"></div></div>
+      <div class="c-row"><h3>Lights</h3><div id="c-lights"></div></div>
+      <label class="c-energy"><span>Energy</span><input id="c-energy" type="range" min="0" max="100" aria-label="Energy"></label>
+      <div class="c-row"><h3>Players</h3><div id="c-players"></div></div>
+      <form id="c-more"><input id="c-detail" autocomplete="off" aria-label="Add a detail" placeholder="Add a detail, like rain on the roof"><button>Add</button></form>
+      <button id="c-first">Back to the original</button>
+    </div>
+    <div id="s-parts"></div>
+    <div class="s-mix">
+      <label class="s-sound"><span>My keys</span><select id="s-sound"></select></label>
+      <div class="s-levels"><label><span>Music</span><input id="s-music" type="range" min="0" max="100"></label><label hidden><span>Kai</span><input id="s-voice" type="range" min="0" max="100"></label></div>
+    </div>
+    <canvas id="s-keys" aria-label="Piano keys. The glowing ones fit the song."></canvas>
+  </section>
+</main>
+<dialog id="shelf"></dialog>
+<dialog id="ask-mic"></dialog>
+<dialog id="find-key"></dialog>
+<dialog id="chords"></dialog>
+<dialog id="birthday"></dialog>
+<dialog id="take"></dialog>
+<dialog id="film"></dialog>
+<dialog id="about"></dialog>
+<div id="cover" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

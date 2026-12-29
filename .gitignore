@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+sessions/
+config.json
+.env
+tests/browser/out/
+__pycache__/
+.DS_Store
+gift/*.html

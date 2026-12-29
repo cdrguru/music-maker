@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here: Calliope</title>
+<!-- One printed page. Make the PDF with: node docs/start-guide.mjs. The icons are the app's own, from public/parlor/index.html. -->
+<style>
+@font-face{font-family:'DM Sans';src:url(../public/parlor/fonts/DMSans.woff2);font-weight:100 1000}
+@font-face{font-family:'Libre Baskerville';src:url(../public/parlor/fonts/LibreBaskerville.woff2);font-weight:400 700}
+@font-face{font-family:Limelight;src:url(../public/parlor/fonts/Limelight.woff2)}
+@page{size:letter;margin:0}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0 auto;width:8.5in;min-height:11in;padding:0 .5in .35in;background:#fffaf0;color:#2b0d12;font:17.800px/1.43 'DM Sans',system-ui,sans-serif}
+header{margin:0 -.5in 16px;padding:18px .5in 14px;text-align:center;color:#ffe9c0;border-bottom:5px solid #f0c069;background:repeating-linear-gradient(90deg,#3f0610 0,#7d1020 9px,#a51a2e 17px,#8a1325 24px,#5a0a17 33px,#3f0610 40px)}
+h1{margin:0;font:400 40px/1.1 Limelight,Georgia,serif}header p{margin:4px 0 0;font-size:19px}
+svg{fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2{margin:0 0 4px;font:700 22px/1.25 'Libre Baskerville',Georgia,serif;color:#9c1428}
+.first{display:flex;align-items:center;gap:16px;margin:0 0 14px;font-size:19px}.num{flex:none;width:44px;height:44px;border-radius:50%;background:#9c1428;color:#fff4dc;display:grid;place-items:center;font:700 22px 'Libre Baskerville',Georgia,serif}
+.btn{display:inline-block;padding:1px 11px;border-radius:9px;background:#f0c069;font-weight:700;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}.card{border:2px solid #d9a550;border-top:8px solid var(--c);border-radius:10px;padding:12px 14px 13px;background:#fff}.card svg{width:44px;height:44px;color:var(--c);display:block;margin-bottom:5px}.card p{margin:0 0 7px}.card p:last-child{margin:0}
+.talk{border-radius:12px;background:#f6e8c9;padding:14px 18px 13px;margin:0 0 14px}.talk>p{margin:0 0 10px}
+.say{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:11px 12px;align-items:center;margin:0}.say svg{width:32px;height:32px;padding:5px;border-radius:50%;background:#9c1428;color:#ffe9c0}.say b{display:block;line-height:1.25}.say small{font-size:16.500px;color:#6b3a26}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}.help div{display:flex;gap:11px;align-items:flex-start}.help svg{width:30px;height:30px;color:#9c1428;margin-top:1px}
+footer{margin-top:18px;text-align:center;font:700 18px 'Libre Baskerville',Georgia,serif;color:#9c1428}
+</style>
+<header><h1>Start here</h1><p>Calliope brings the band. You sing, listen, or play along.</p></header>
+
+<p class="first"><span class="num">1</span><span>Open your link and turn your sound on. Tap <span class="btn">Let's sing</span> and the curtain opens.</span></p>
+<p class="first"><span class="num">2</span><span>Choose one of these. Nothing you tap can break it.</span></p>
+<div class="three">
+  <div class="card" style="--c:#c4601f"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500M8.500 21.500h7"/></svg><h2>Sing a song</h2><p>Tap a song on the program.</p><p>Each word turns gold when it is time to sing it.</p></div>
+  <div class="card" style="--c:#6a3fb5"><svg viewBox="0 0 24 24"><path d="M12 2.500l1.600 6 5.900 1.500-5.900 1.600L12 21.500l-1.600-9.900L4.500 10l5.900-1.500z"/></svg><h2>Take me back</h2><p>Name a song, a place or a time you loved.</p><p>Calliope makes up music and lights to go with it.</p></div>
+  <div class="card" style="--c:#c21f3a"><svg viewBox="0 0 24 24"><path d="M12 20C5 15 3.500 11.500 3.500 8.800A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 8.500 1.300C20.500 11.500 19 15 12 20z"/></svg><h2>Make a gift</h2><p>A card with words, a picture and music.</p><p>It stays with you until you save it or share it.</p></div>
+</div>
+
+<div class="talk">
+  <h2>Or just say it</h2>
+  <p>Tap the gold circle. When it says <b>Listening</b>, say one of these. You can call her Kai.</p>
+  <div class="say">
+    <svg viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></svg><span><b>"Kai, play Silent Night."</b><small>The band starts, and plays you in.</small></span>
+    <svg viewBox="0 0 24 24"><path d="M12 4v15M6 13.500l6 6 6-6"/></svg><span><b>"Kai, a little lower."</b><small>The song moves down to fit your voice.</small></span>
+    <svg viewBox="0 0 24 24"><path d="M3.500 17.200L17.800 3.600l2.600 2.700L6.200 20z"/><path d="M8.300 15.600h.1M10.900 13.100h.1M13.500 10.600h.1M17 7.300h.1"/></svg><span><b>"Kai, bring in the flute."</b><small>Someone new joins the band.</small></span>
+    <svg viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="3.200"/><path d="M4 9v7c0 1.800 3.600 3.200 8 3.200s8-1.400 8-3.200V9M4.500 3l5 4.200M19.500 3l-5 4.200"/></svg><span><b>"Kai, keep the drums off."</b><small>They stay off until you ask for them.</small></span>
+    <svg viewBox="0 0 24 24"><path d="M12 2.500l1.600 6 5.900 1.500-5.900 1.600L12 21.500l-1.600-9.900L4.500 10l5.900-1.500z"/></svg><span><b>"Kai, take me back to a summer night by the lake."</b><small>Use your own memory here.</small></span>
+    <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.500"/></svg><span><b>"Kai, stop."</b><small>Everything goes quiet.</small></span>
+  </div>
+</div>
+
+<div class="help">
+  <div><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span>The big <span class="btn">Stop</span> button stops all the music.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M3 9.500v5h4l5 4v-13l-5 4zM16 9a4.500 4.500 0 0 1 0 6"/></svg><span>Too loud? Slide <b>Music</b> down.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg><span>Want to start over? Tap <b>Songs</b>, top left.</span></div>
+  <div><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg><span>Asked about the microphone? Choose <b>Allow</b>.</span></div>
+</div>
+<footer>What are we singing tonight?</footer>
+</html>

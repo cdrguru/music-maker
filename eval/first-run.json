@@ -1,0 +1,370 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "date": "2026-12-29T17:09:31.416Z",
+  "passed": 37,
+  "total": 40,
+  "results": [
+    {
+      "request": "Set the tempo to 106 BPM",
+      "expected": {
+        "bpm": 106
+      },
+      "changes": [
+        "Tempo 106 BPM"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Slow down by ten beats per minute",
+      "expected": {
+        "bpm": 80
+      },
+      "changes": [
+        "Tempo 80 BPM"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Double the tempo",
+      "expected": {
+        "bpm": 180
+      },
+      "changes": [
+        "Tempo 180 BPM"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Can we go a bit faster?",
+      "expected": {
+        "bpm": "higher"
+      },
+      "changes": [
+        "Tempo 100 BPM"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Take it a little slower",
+      "expected": {
+        "bpm": "lower"
+      },
+      "changes": [
+        "Tempo 80 BPM"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Mute just the bass",
+      "expected": {
+        "bass.mute": true
+      },
+      "changes": [
+        "Upright bass: muted"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Silence the drum kit",
+      "expected": {
+        "drums.mute": true
+      },
+      "changes": [
+        "Soft drum kit: muted"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Solo the drums",
+      "expected": {
+        "drums.solo": true
+      },
+      "changes": [],
+      "pass": false
+    },
+    {
+      "request": "Let me hear the bass solo",
+      "expected": {
+        "bass.solo": true
+      },
+      "changes": [],
+      "pass": false
+    },
+    {
+      "request": "Mute my take",
+      "expected": {
+        "takeMute": true
+      },
+      "changes": [
+        "Your take: muted"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Turn my take down 4 dB",
+      "expected": {
+        "takeGain": -4
+      },
+      "changes": [
+        "Your take: level -4 dB"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Set bass gain to minus 3 dB",
+      "expected": {
+        "bass.gain": -3
+      },
+      "changes": [
+        "Upright bass: level -3 dB"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Raise the drums by 2 dB",
+      "expected": {
+        "drums.gain": 2
+      },
+      "changes": [
+        "Soft drum kit: level 2 dB"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Pan the bass hard left",
+      "expected": {
+        "bass.pan": -1
+      },
+      "changes": [
+        "Upright bass: panned"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Pan the drums all the way right",
+      "expected": {
+        "drums.pan": 1
+      },
+      "changes": [
+        "Soft drum kit: panned"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Make the bass a little quieter",
+      "expected": {
+        "quieter": "bass"
+      },
+      "changes": [
+        "Upright bass: softer"
+      ],
+      "pass": true
+    },
+    {
+      "request": "The drums are too loud, pull them back",
+      "expected": {
+        "quieter": "drums"
+      },
+      "changes": [
+        "Soft drum kit: softer"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Drop everyone out except me",
+      "expected": {
+        "dropout": {
+          "keep": [
+            "take"
+          ]
+        }
+      },
+      "changes": [
+        "Everyone out except you"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Remove the bass part entirely",
+      "expected": {
+        "remove": "bass"
+      },
+      "changes": [
+        "Upright bass removed"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Delete the drum track",
+      "expected": {
+        "remove": "drums"
+      },
+      "changes": [
+        "Soft drum kit removed"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Add a guitar",
+      "expected": {
+        "add": "guitar"
+      },
+      "changes": [
+        "Nylon guitar added"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Bring in some strings",
+      "expected": {
+        "add": "strings"
+      },
+      "changes": [
+        "Chamber strings added"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Give me a piano accompaniment",
+      "expected": {
+        "add": "piano"
+      },
+      "changes": [
+        "Felt piano added"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Add a flute melody",
+      "expected": {
+        "add": "melody",
+        "instrument": "flute"
+      },
+      "changes": [
+        "Flute added"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Keep the bass and make the drums half as busy",
+      "expected": {
+        "thin": "drums"
+      },
+      "changes": [
+        "Soft drum kit: 36 to 18 notes"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Make the bass half as busy",
+      "expected": {
+        "thin": "bass"
+      },
+      "changes": [
+        "Upright bass: 12 to 6 notes"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Mute the bass and set tempo to 115",
+      "expected": {
+        "bass.mute": true,
+        "bpm": 115
+      },
+      "changes": [
+        "Upright bass: muted. Tempo 115 BPM"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Pan bass hard left and drums hard right",
+      "expected": {
+        "bass.pan": -1,
+        "drums.pan": 1
+      },
+      "changes": [
+        "Upright bass: panned. Soft drum kit: panned"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Remove the drums and add strings",
+      "expected": {
+        "remove": "drums",
+        "add": "strings"
+      },
+      "changes": [
+        "Soft drum kit removed. Chamber strings added"
+      ],
+      "pass": true
+    },
+    {
+      "request": "Do not change anything, what key am I in?",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Wait, I am still deciding",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Can you make the thing more like that?",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Set tempo to exactly 900 BPM or leave it alone",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Only mute the oboe if there is one",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Add twenty separate drum tracks or do nothing",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Make the fifth bar silent without extending the song",
+      "expected": {},
+      "changes": [
+        "Everyone out except you"
+      ],
+      "pass": false
+    },
+    {
+      "request": "Order a pizza for the band",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Email this song to my friend",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "Change my desktop wallpaper",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    },
+    {
+      "request": "What is the weather like outside?",
+      "expected": {},
+      "changes": [],
+      "pass": true
+    }
+  ]
+}

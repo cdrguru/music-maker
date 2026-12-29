@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="STATE">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Sing with Skydive</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { background: #17080a; color: #f3ece2; font: 16px/1.5 system-ui; padding: 24px 28px; height: 100vh; display: flex; flex-direction: column; gap: 14px; cursor: default; -webkit-user-select: none }
+  h1 { font: 700 26px/1.2 ui-serif, Georgia, serif; color: #f0c069 }
+  ol { padding-left: 22px; display: grid; gap: 8px }
+  blockquote { background: #f6e8c9; color: #2b0d12; border-radius: 10px; padding: 12px 16px; font: 700 17px/1.4 ui-serif, Georgia, serif; -webkit-user-select: text; cursor: text }
+  .small { font-size: 14px; color: #cbbcae }
+  .buttons { margin-top: auto; display: flex; gap: 10px }
+  a { flex: 1; text-align: center; white-space: nowrap; text-decoration: none; padding: 10px 14px; border-radius: 10px; border: 1px solid #6b5a50; color: #f3ece2 }
+  a.main { flex: 2; background: #f0c069; border-color: #f0c069; color: #2b0d12; font-weight: 700 }
+  a:focus-visible { outline: 3px solid #ffc27a; outline-offset: 2px }
+  section { display: none; flex: 1; flex-direction: column; gap: 14px }
+  .ready #ready, .missing #missing, .old #old { display: flex }
+</style>
+</head>
+<body>
+  <h1>Sing with Skydive</h1>
+
+  <section id="ready">
+    <ol>
+      <li>In ChatGPT, click <b>Skydive</b> at the bottom of the sidebar. The usual shortcut is Control and Space.</li>
+      <li>In Calliope, tap <b>Let's sing</b> to open the curtain.</li>
+      <li>Type or say what you want. For example:</li>
+    </ol>
+    <blockquote>REQUEST</blockquote>
+    <p class="small">Skydive is made by OpenAI and needs a ChatGPT plan that includes it. It sees your screen while it works. Kai is already in Calliope and works without it.</p>
+    <div class="buttons"><a class="main" id="copy" href="calliope:copy">Copy the request</a><a href="calliope:close">Close</a></div>
+  </section>
+
+  <section id="missing">
+    <p>Skydive is part of OpenAI's ChatGPT app, and that app is not on this Mac.</p>
+    <p>Get it from OpenAI, sign in, then choose <b>Sing with Skydive</b> again. You need a ChatGPT plan that includes Skydive.</p>
+    <p>You do not need it to sing. Kai is already in Calliope and works without it.</p>
+    <div class="buttons"><a class="main" href="calliope:download">Get ChatGPT from OpenAI</a><a href="calliope:close">Close</a></div>
+  </section>
+
+  <section id="old">
+    <p>Skydive is OpenAI's helper, and it needs macOS 26 or newer. This Mac has an older one.</p>
+    <p>You do not need it to sing. Kai is already in Calliope and works without it.</p>
+    <div class="buttons"><a class="main" href="calliope:close">Close</a></div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kai's Voice</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { background: #17080a; color: #f3ece2; font: 16px/1.45 system-ui; padding: 22px 28px; height: 100vh; cursor: default; -webkit-user-select: none }
+  form { height: 100%; display: flex; flex-direction: column; gap: 13px }
+  h1 { font: 700 26px/1.2 ui-serif, Georgia, serif; color: #f0c069 }
+  .small { font-size: 14px; color: #cbbcae }
+  label { display: grid; gap: 4px; font-weight: 600 }
+  input, select { font: 16px system-ui; width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #6b5a50; background: #f6e8c9; color: #2b0d12; cursor: text }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+  :is(input, select, button):focus-visible { outline: 3px solid #ffc27a; outline-offset: 2px }
+  #said { min-height: 44px; color: #ffd9a0 }
+  .buttons { margin-top: auto; display: flex; gap: 10px }
+  button { flex: 1; font: 16px system-ui; white-space: nowrap; padding: 10px 14px; border-radius: 10px; border: 1px solid #6b5a50; background: none; color: #f3ece2 }
+  button.main { flex: 2; background: #f0c069; border-color: #f0c069; color: #2b0d12; font-weight: 700 }
+  button:disabled { opacity: .5 }
+  [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<form id="form" autocomplete="off">
+  <h1>Kai's Voice</h1>
+  <p>Kai already works without a key. With your own key, she talks back in a live voice.</p>
+  <label>Service<select id="service"><option value="OpenAI">OpenAI</option><option value="Azure">Azure OpenAI (Microsoft)</option></select></label>
+  <label id="at">Endpoint<input id="endpoint" spellcheck="false" placeholder="https://your-resource.openai.azure.com"></label>
+  <label>Key<input id="key" type="password" spellcheck="false"></label>
+  <div class="two"><label><span id="v">Voice model</span><input id="voice" spellcheck="false"></label><label><span id="m">Thinking model</span><input id="mind" spellcheck="false"></label></div>
+  <p class="small">The key stays in this Mac's Keychain and goes only to the service you chose. That service bills your account while Kai is listening. She turns herself off after a minute and a half of quiet.</p>
+  <p id="said" role="status"></p>
+  <div class="buttons"><button class="main" id="save">Save and turn on</button><button type="button" id="remove" hidden>Remove key</button><button type="button" id="close">Close</button></div>
+</form>
+<script>
+  const $ = (id) => document.getElementById(id), send = (o) => webkit.messageHandlers.voice.postMessage(JSON.stringify(o)), START = { OpenAI: ['gpt-live-1.2', 'gpt-6-luna'], Azure: ['', ''] }
+  let saved = false
+  function draw(fresh) {
+    const azure = $('service').value === 'Azure'; $('at').hidden = !azure; $('v').textContent = azure ? 'Voice deployment' : 'Voice model'; $('m').textContent = azure ? 'Thinking deployment' : 'Thinking model'
+    $('voice').placeholder = azure ? 'a gpt-live deployment' : ''; $('mind').placeholder = azure ? 'a GPT deployment' : ''; if (fresh) { [$('voice').value, $('mind').value] = START[$('service').value]; saved = false }
+    $('key').placeholder = saved ? 'Saved. Leave empty to keep it.' : azure ? 'Your Azure key' : 'sk-...'
+  }
+  window.fill = (o) => { $('key').value = ''; if (o) { saved = true; for (const k of ['service', 'endpoint', 'voice', 'mind']) $(k).value = o[k]; $('remove').hidden = false } draw(!o) }
+  window.say = (text, busy) => { $('said').textContent = text; $('save').disabled = !!busy }
+  $('service').onchange = () => draw(true)
+  $('form').onsubmit = (e) => { e.preventDefault(); say('Checking the key.', true); send({ save: { service: $('service').value, endpoint: $('endpoint').value, key: $('key').value, voice: $('voice').value, mind: $('mind').value } }) }
+  $('remove').onclick = () => send({ remove: true }); $('close').onclick = () => send({ close: true })
+  draw(true); send({ ready: true })
+</script>
+</body>
+</html>

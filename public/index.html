@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MusicMaker</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>MusicMaker</h1>
+    <div class="transport" role="group" aria-label="Transport">
+      <button id="record" class="rec" title="Record a new take (R)"><i class="dot"></i><span>Record</span></button>
+      <button id="play" class="go" title="Play from the top (Space)">Play</button>
+      <button id="stop" title="Stop (Space)">Stop</button>
+      <button id="panic" title="Silence everything now">All notes off</button>
+    </div>
+    <output id="position" class="position" aria-label="Bar and beat">1.1</output>
+    <div class="fields">
+      <label>Tempo <input id="bpm" type="number" min="30" max="260" step="1" value="90"></label>
+      <label>Beats <select id="bpb"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+      <label>Take <select id="bars"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option></select></label>
+      <button id="metro" aria-pressed="false">Click</button>
+      <button id="tighten" aria-pressed="false" title="Quantize the take. Your original timing is kept.">Tighten</button>
+    </div>
+    <div class="status">
+      <button id="st-midi" class="chip" data-open="devices"><i></i><span>No keyboard</span></button>
+      <button id="st-audio" class="chip" data-open="devices"><i></i><span>Audio off</span></button>
+      <button id="st-ai" class="chip" data-open="devices"><i></i><span>Checking AI</span></button>
+      <button id="devices-btn" data-open="devices">Devices</button>
+    </div>
+  </header>
+
+  <section class="now" aria-label="Now">
+    <div class="now-chord"><strong id="chord">Play</strong><span id="chord-note">Chords appear as you play</span></div>
+    <dl>
+      <div><dt>Take</dt><dd id="now-take">None yet</dd></div>
+      <div><dt>Key</dt><dd id="now-key">Listening for it</dd></div>
+      <div><dt>Listening</dt><dd id="now-listen">Mic off</dd></div>
+      <div class="next"><dt>Next</dt><dd id="now-next">Nothing queued</dd></div>
+    </dl>
+    <div class="history">
+      <button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
+      <button id="save">Save</button><button id="open">Open</button><button id="export">Export MIDI</button>
+    </div>
+  </section>
+
+  <main>
+    <section class="tracks" aria-label="Tracks"><div id="tracks"></div>
+      <div class="add"><select id="add-part" aria-label="Add a part"><option value="">Add a part</option></select><button id="add-loop" title="Record one pass of your mic or interface as a loop">Record mic loop</button></div>
+    </section>
+    <section class="roll" aria-label="Piano roll">
+      <canvas id="roll" tabindex="0" aria-label="Piano roll. Choose a track to edit its notes."></canvas>
+      <div class="roll-tools"><button id="follow" aria-pressed="true">Follow</button><span id="roll-hint"></span></div>
+      <div id="lyric" hidden></div>
+      <div id="lesson" class="lesson" hidden>
+        <div><strong id="lesson-phase"></strong><span id="lesson-text"></span></div>
+        <button id="restore" class="go">Restore the groove</button>
+      </div>
+      <div id="welcome" class="welcome">
+        <h2>Play something. The band will follow.</h2>
+        <div class="welcome-go"><button id="demo" class="go big">Play the demo jam</button><button id="own" class="big">Start with my own take</button></div>
+        <p>The demo loops four bars so you can ask for a band straight away. Headphones are best. Nothing leaves this Mac unless you turn on the band.</p>
+      </div>
+    </section>
+    <aside class="talk" aria-label="Conversation" id="talk">
+      <header><h2 id="talk-title">Bandmate</h2><span id="mode" class="mode">Checking</span><button id="band-btn" aria-pressed="false">Band</button><button id="fold" aria-expanded="true" aria-controls="talk-body">Hide</button></header>
+      <div id="talk-body">
+        <div id="log" role="log" aria-live="polite"></div>
+        <div class="suggest" id="suggest"></div>
+        <div class="mic">
+          <button id="hands" aria-pressed="false">Hands-free</button>
+          <button id="ptt">Hold to talk (V)</button>
+          <button id="hush" title="Stop talking and drop the request (Esc)">Stop talking</button>
+          <button id="mute-voice" aria-pressed="false">Mute replies</button>
+          <meter id="mic-level" min="0" max="0.2" value="0" aria-label="Command mic level"></meter>
+        </div>
+        <form id="ask"><input id="say" autocomplete="off" placeholder="Tell the band what you want" aria-label="Message to the band"><button class="go">Send</button></form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="keys"><canvas id="keys" aria-label="Playable piano keys"></canvas>
+    <p id="keys-hint">Click keys, or use A to K on your computer keyboard. Z and X change octave, hold Shift for sustain.</p></footer>
+
+  <dialog id="devices">
+    <form method="dialog"><header><h2>Devices</h2><button>Done</button></header></form>
+    <div class="grid">
+      <section><h3>Keyboard</h3>
+        <label>MIDI input <select id="midi-in"><option value="*">All connected keyboards</option></select></label>
+        <label>Your sound <select id="live-ins"></select></label>
+        <button id="midi-connect">Connect MIDI</button><p id="midi-note">Chrome or Edge is needed for MIDI. Safari does not support it.</p></section>
+      <section><h3>Headphones</h3>
+        <label>Output <select id="audio-out"><option value="default">Mac sound output</option></select></label>
+        <p id="out-note">To use another output, pick it here or in macOS Sound settings. Wired headphones feel fastest; Bluetooth adds delay.</p><p id="latency"></p></section>
+      <section><h3>Command mic</h3>
+        <label>For talking to the band <select id="cmd-mic"><option value="">Mac default input</option></select></label>
+        <p>Only used while Hands-free is on or Talk is held. It pauses while the bandmate speaks. Use headphones so it does not pick up the music.</p></section>
+      <section><h3>Musical input</h3>
+        <label>Mic or audio interface for loops <select id="loop-in"><option value="">Off</option></select></label>
+        <meter id="loop-level" min="0" max="0.5" value="0" aria-label="Loop input level"></meter>
+        <label class="check"><input type="checkbox" id="monitor"> Hear this input (off by default, use headphones)</label>
+        <p>Records only the input you choose here. It cannot capture sound from other apps.</p></section>
+      <section class="wide"><h3>AI and speech</h3>
+        <p id="ai-note"></p><p id="speech-note"></p>
+        <label class="check"><input type="checkbox" id="force-local"> Use built-in commands only, no AI</label>
+        <label class="check" id="cloud-row" hidden><input type="checkbox" id="cloud-ok"> <span id="cloud-text"></span></label>
+        <button id="recheck">Check again</button></section>
+    </div>
+  </dialog>
+  <dialog id="band">
+    <form method="dialog"><header><h2>The band</h2><button>Done</button></header></form>
+    <label class="check"><input type="checkbox" id="band-on"> Play with Claude, Codex, Gemini and Grok on my own subscriptions</label>
+    <p class="note">When this is on, your typed or transcribed words, chord names, notes, part settings, lyrics and recent requests go to Anthropic, OpenAI, Google and xAI through the apps you are signed in to. Your recordings and microphone audio never do. Check each app’s account and billing settings first. These programs run with your user permissions.</p>
+    <div id="band-list"></div><button id="band-check">Check sign-ins again</button>
+    <h3>Rounds</h3>
+    <p class="note">Each partner leads one round, has to use everyone else who is playing, and has to include a voice. You pick the winner.</p>
+    <label class="theme">What should it be about? <input id="theme" placeholder="Leave empty to let them choose" maxlength="200"></label>
+    <div class="round-go"><button id="round-go" class="go">Start Claude's round</button><button id="round-short" hidden></button></div>
+    <div id="rounds"></div>
+  </dialog>
+  <dialog id="sessions"><form method="dialog"><header><h2>Open a session</h2><button>Close</button></header></form><div id="session-list"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
